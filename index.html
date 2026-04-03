@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Best Stride — Complete Knowledge Guide</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #E85D04;
+            --accent-light: #F48C06;
+            --dark: #1a1a2e;
+            --darker: #0f0f1a;
+            --card-bg: rgba(255,255,255,0.03);
+            --glass: rgba(255,255,255,0.06);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: #e0e0e0;
+            line-height: 1.7;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+        
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 40%, #16213e 70%, #0f0f1a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(232,93,4,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(244,140,6,0.05) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite alternate;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1.1) rotate(3deg); }
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 800px; padding: 2rem; }
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            background: linear-gradient(135deg, #fff 0%, var(--accent-light) 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: #888;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+        .hero .author-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid rgba(232,93,4,0.3);
+            border-radius: 50px;
+            color: var(--accent-light);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Navigation */
+        .toc {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15,15,26,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 0.8rem 0;
+            overflow-x: auto;
+        }
+        .toc-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.3rem;
+            padding: 0 1rem;
+            flex-wrap: nowrap;
+        }
+        .toc a {
+            color: #777;
+            text-decoration: none;
+            font-size: 0.72rem;
+            padding: 0.4rem 0.7rem;
+            border-radius: 6px;
+            white-space: nowrap;
+            transition: all 0.3s;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+        .toc a:hover, .toc a.active {
+            color: var(--accent-light);
+            background: rgba(232,93,4,0.1);
+        }
+
+        /* Sections */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+        section { padding: 5rem 0; }
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+        .section-header .section-line {
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+        .section-header p {
+            color: #777;
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 0.95rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+        .card:hover {
+            border-color: rgba(232,93,4,0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        .card h3 {
+            color: var(--accent-light);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        .card h4 {
+            color: #ccc;
+            font-size: 1.05rem;
+            margin: 1.2rem 0 0.5rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        /* Grid layouts */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+
+        /* Highlight boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(232,93,4,0.08) 0%, rgba(244,140,6,0.03) 100%);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .highlight-box.blue {
+            background: linear-gradient(135deg, rgba(59,130,246,0.08) 0%, rgba(59,130,246,0.03) 100%);
+            border-left-color: #3b82f6;
+        }
+        .highlight-box.green {
+            background: linear-gradient(135deg, rgba(16,185,129,0.08) 0%, rgba(16,185,129,0.03) 100%);
+            border-left-color: #10b981;
+        }
+        .highlight-box.purple {
+            background: linear-gradient(135deg, rgba(139,92,246,0.08) 0%, rgba(139,92,246,0.03) 100%);
+            border-left-color: #8b5cf6;
+        }
+        .highlight-box.red {
+            background: linear-gradient(135deg, rgba(239,68,68,0.08) 0%, rgba(239,68,68,0.03) 100%);
+            border-left-color: #ef4444;
+        }
+
+        /* Stat numbers */
+        .stat {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        .stat .number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--accent);
+            font-family: 'Inter', sans-serif;
+        }
+        .stat .label {
+            font-size: 0.8rem;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.3rem;
+        }
+
+        /* Quotes */
+        .quote {
+            position: relative;
+            padding: 2rem 2rem 2rem 3rem;
+            margin: 2rem 0;
+            background: var(--glass);
+            border-radius: 12px;
+            font-style: italic;
+            color: #bbb;
+            font-size: 1.05rem;
+        }
+        .quote::before {
+            content: '"';
+            position: absolute;
+            left: 0.8rem;
+            top: 0.5rem;
+            font-size: 3rem;
+            color: var(--accent);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+        .quote .attribution {
+            display: block;
+            margin-top: 0.8rem;
+            font-style: normal;
+            font-size: 0.85rem;
+            color: var(--accent-light);
+            font-weight: 600;
+        }
+
+        /* Lists */
+        .custom-list { list-style: none; padding: 0; }
+        .custom-list li {
+            padding: 0.6rem 0 0.6rem 1.8rem;
+            position: relative;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        .custom-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        .check-list li::before { content: '✓'; color: #10b981; }
+        .warn-list li::before { content: '⚠'; color: #f59e0b; }
+        .x-list li::before { content: '✗'; color: #ef4444; }
+
+        /* Shoe cards */
+        .shoe-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .shoe-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 50px rgba(232,93,4,0.1);
+        }
+        .shoe-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .shoe-card h4 {
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .shoe-card .drop { color: var(--accent-light); font-weight: 700; font-size: 0.85rem; }
+
+        /* Timeline / Journey */
+        .journey { position: relative; padding-left: 3rem; }
+        .journey::before {
+            content: '';
+            position: absolute;
+            left: 1rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+        }
+        .journey-step {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+        .journey-step::before {
+            content: '';
+            position: absolute;
+            left: -2.35rem;
+            top: 0.5rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--darker);
+        }
+        .journey-step .week-badge {
+            display: inline-block;
+            background: rgba(232,93,4,0.15);
+            color: var(--accent-light);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        .journey-step h4 {
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Scenario tabs */
+        .scenario-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .scenario-tab {
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: transparent;
+            color: #888;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .scenario-tab:hover, .scenario-tab.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .scenario-content { display: none; }
+        .scenario-content.active { display: block; }
+
+        /* Exercise cards */
+        .exercise-card {
+            background: var(--glass);
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+        .exercise-card .ex-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(232,93,4,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .exercise-card h5 {
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        .exercise-card p {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        /* Myth busters */
+        .myth-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .myth-label {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        .myth-label.myth { background: rgba(239,68,68,0.15); color: #ef4444; }
+        .myth-label.truth { background: rgba(16,185,129,0.15); color: #10b981; }
+
+        /* Back to top */
+        .back-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 200;
+            text-decoration: none;
+        }
+        .back-top.visible { opacity: 1; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #555;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .toc-inner { gap: 0.2rem; }
+            .toc a { font-size: 0.65rem; padding: 0.3rem 0.5rem; }
+            section { padding: 3rem 0; }
+            .card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<div class="hero" id="top">
+    <div class="hero-content">
+        <div class="author-badge">By Jonathan Beverly · Editor-in-Chief, Running Times</div>
+        <h1 style="margin-top:1.5rem;">Your Best Stride</h1>
+        <p class="subtitle">A complete, science-backed guide to optimizing YOUR unique running form — not copying someone else's. 230 pages of expert biomechanics, shoe science, and actionable plans distilled into one resource.</p>
+        <div style="display:flex; justify-content:center; gap:2rem; margin-top:2rem; flex-wrap:wrap;">
+            <div class="stat"><div class="number">26</div><div class="label">Marathons Run</div></div>
+            <div class="stat"><div class="number">15+</div><div class="label">Years at Running Times</div></div>
+            <div class="stat"><div class="number">230</div><div class="label">Pages of Wisdom</div></div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════ NAV ═══════════════════════ -->
+<nav class="toc" id="nav">
+    <div class="toc-inner">
+        <a href="#philosophy">Philosophy</a>
+        <a href="#biomechanics">Biomechanics</a>
+        <a href="#shoes">🔥 Shoes</a>
+        <a href="#strength">Strength</a>
+        <a href="#mobility">Mobility</a>
+        <a href="#injuries">Injuries</a>
+        <a href="#training">Training</a>
+        <a href="#myths">Myths</a>
+        <a href="#action">🎯 Action Plan</a>
+        <a href="#scenarios">Scenarios</a>
+        <a href="#quotes">Quotes</a>
+    </div>
+</nav>
+
+<!-- ═══════════════════════ CORE PHILOSOPHY ═══════════════════════ -->
+<section id="philosophy">
+    <div class="container">
+        <div class="section-header">
+            <h2>Core Philosophy & Principles</h2>
+            <div class="section-line"></div>
+            <p>The foundational ideas that change how you think about running</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>🧬 The Preferred Movement Path (PMP)</h3>
+                <p>Every runner has a unique <strong>"stride signature"</strong> that is metabolically efficient for their specific anatomy. You should not try to run like someone else — you should try to run like a <strong>better version of you</strong>.</p>
+                <p style="margin-top:0.8rem;">Your muscles, tendons, and bones have adapted over years. The goal is to remove the blockers preventing your body from expressing its natural, efficient stride.</p>
+            </div>
+            <div class="card">
+                <h3>🚧 Lifestyle "Dams"</h3>
+                <p>Modern life — sitting, hunching over laptops and phones, driving — creates physical <strong>"dams"</strong>: shortened muscles and atrophied tissues that block natural, efficient movement.</p>
+                <p style="margin-top:0.8rem;">These dams are the #1 enemy of good running form. You must systematically remove them before any technique change can stick.</p>
+            </div>
+            <div class="card">
+                <h3>🧠 Retrain the System, Not the Brain</h3>
+                <p>Technical change through <strong>"mental cues" alone is often useless</strong> if the body physically lacks the mobility or strength to execute the movement. You must change the <em>parameters</em> of the body first.</p>
+                <p style="margin-top:0.8rem;">Telling yourself "land on your midfoot" does nothing if your calves are too tight and hips too locked to allow it.</p>
+            </div>
+            <div class="card">
+                <h3>🔄 Neural Plasticity</h3>
+                <p>The body's capacity to reshape neural and biological structures in response to repeated practice. It takes <strong>4,000 to 6,000 repetitions</strong> of a movement to change the body's perception of what is "normal."</p>
+                <div class="highlight-box" style="margin-top:1rem;">
+                    <strong>What this means:</strong> Real change takes weeks and months, not a single run. Patience and consistency are non-negotiable.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════ BIOMECHANICS ═══════════════════════ -->
+<section id="biomechanics" style="background: rgba(255,255,255,0.01);">
+    <div class="container">
+        <div class="section-header">
+            <h2>Running Form & Biomechanics</h2>
+            <div class="section-line"></div>
+            <p>The science of how your body should move while running</p>
+        </div>
+
+        <div class="card">
+            <h3>👣 The Landing Zone — It's NOT About Foot Strike</h3>
+            <p>Foot strike is an <strong>effect, not a cause</strong>. The critical factor is <em>where the foot contacts the ground relative to the body's center of mass</em>. Focus should move upward to the hips.</p>
+            <div class="grid-2" style="margin-top:1.5rem;">
+                <div class="highlight-box green">
+                    <strong>✅ Correct Landing</strong>
+                    <ul class="custom-list check-list" style="margin-top:0.5rem;">
+                        <li>Foot lands close to (or slightly in front of) center of mass</li>
+                        <li>Shin is nearly vertical at contact</li>
+                        <li>"Proprioceptive heel strike" or midfoot strike</li>
+                        <li>Minimal braking force</li>
+                    </ul>
+                </div>
+                <div class="highlight-box red">
+                    <strong>✗ Overstriding (The Enemy)</strong>
+                    <ul class="custom-list x-list" style="margin-top:0.5rem;">
+                        <li>Foot lands far ahead of center of mass</li>
+                        <li>Shin angle is acute (leaning forward)</li>
+                        <li>Heavy heel crash with braking force</li>
+                        <li>Energy wasted decelerating, then re-accelerating</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>🦴 Hip Extension — The Secret Weapon</h3>
+                <p>The <strong>most critical factor</strong> in elite running. The leg should drive far behind the torso, forming a straight line from heel to shoulder.</p>
+                <p style="margin-top:0.8rem;">Most recreational runners have almost zero hip extension because sitting has shortened their hip flexors. This alone may be the biggest form fix available.</p>
+                <div class="highlight-box" style="margin-top:1rem;">
+                    <strong>Test yourself:</strong> Stand on one leg and extend the other behind you. If you can't get it past vertical without arching your back, your hip flexors are too tight.
+                </div>
+            </div>
+            <div class="card">
+                <h3>🦵 Pelvic Position</h3>
+                <p>The pelvis should be <strong>"neutral"</strong> — imagine a bowl of cereal on your pelvis. It shouldn't spill out the front (anterior pelvic tilt) or the back.</p>
+                <p style="margin-top:0.8rem;">Anterior pelvic tilt is endemic in desk workers. It "shuts off" the glutes and forces the hamstrings and lower back to compensate — a recipe for injury.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>⏱️ Cadence (Steps Per Minute) — The Truth</h3>
+            <div class="grid-3" style="margin-top:1rem;">
+                <div class="stat" style="background:rgba(239,68,68,0.05); border-radius:12px;">
+                    <div class="number" style="color:#ef4444;">< 160</div>
+                    <div class="label">Danger Zone<br>"Shuffling / Plyometric Hopping"</div>
+                </div>
+                <div class="stat" style="background:rgba(16,185,129,0.05); border-radius:12px;">
+                    <div class="number" style="color:#10b981;">170</div>
+                    <div class="label">The "New 180"<br>Ideal for Most Runners</div>
+                </div>
+                <div class="stat" style="background:rgba(59,130,246,0.05); border-radius:12px;">
+                    <div class="number" style="color:#3b82f6;">180+</div>
+                    <div class="label">Often Cited Target<br>But Pace-Dependent</div>
+                </div>
+            </div>
+            <p style="margin-top:1rem;">The famous "180 steps per minute" rule is an <strong>oversimplification</strong>. Cadence naturally increases with speed. <strong>170 is the "new 180"</strong> for many recreational runners. The key is staying above 160 — below that, you're bouncing, not running.</p>
+        </div>
+
+        <div class="card">
+            <h3>💪 Arm Swing — Drive Backward</h3>
+            <p>A powerful arm drive is <strong>100% backward</strong>. The forward motion is just a passive recoil. Think: "elbows back, elbows back."</p>
+            <ul class="custom-list" style="margin-top:0.8rem;">
+                <li>Arms should never stay strictly in front of the body</li>
+                <li>Arms should never cross the body's midline</li>
+                <li>Drive your elbows back as if you're trying to elbow someone behind you</li>
+                <li>The forward swing is free — it happens on its own from the backward drive</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════ SHOES (SPECIAL FOCUS) ═══════════════════════ -->
+<section id="shoes">
+    <div class="container">
+        <div class="section-header">
+            <h2>🔥 Running Shoes — Complete Guide</h2>
+            <div class="section-line" style="background: linear-gradient(90deg, var(--accent), #f59e0b);"></div>
+            <p>Everything the book reveals about running shoes — the science, the myths, and what to actually do</p>
+        </div>
+
+        <!-- Core Insight -->
+        <div class="highlight-box" style="font-size:1.1rem; border-left-width:4px;">
+            <strong>The Book's Core Shoe Insight:</strong> Shoes act as a <em>"two-way highway"</em> — they affect what you feel from the ground AND how you apply force. The right shoe supports your body's natural Preferred Movement Path. The wrong shoe fights against it.
+        </div>
+
+        <!-- The Comfort Filter -->
+        <div class="card" style="border-color: rgba(232,93,4,0.3);">
+            <h3>🎯 The #1 Rule: The Comfort Filter</h3>
+            <p style="font-size:1.05rem;">The best shoe is the one that <strong>feels the most comfortable during a run</strong>. Comfort indicates the shoe is allowing the body to stay in its Preferred Movement Path.</p>
+            <p style="margin-top:0.8rem;">This isn't just opinion — it's backed by research from <strong>Dr. Benno Nigg</strong>, one of the world's leading biomechanists. Comfort correlates with reduced injury rates better than any pronation test or gait analysis.</p>
+        </div>
+
+        <!-- Shoe Types -->
+        <h3 style="color:#fff; text-align:center; margin:2.5rem 0 1.5rem; font-size:1.5rem;">Shoe Categories Decoded</h3>
+        <div class="grid-3">
+            <div class="shoe-card">
+                <div class="shoe-icon">🏋️</div>
+                <h4>Stability / Motion Control</h4>
+                <div class="drop">High Drop · Heavy Build</div>
+                <div class="highlight-box red" style="text-align:left; margin-top:1rem; padding:1rem;">
+                    <strong>Verdict: Mostly Ineffective</strong>
+                    <p style="font-size:0.85rem; margin-top:0.3rem;">Science suggests only <strong>10% of runners</strong> need stability, and perhaps only <strong>1 in 1,000</strong> needs heavy motion control. These shoes often cause "revenge effects" by weakening feet.</p>
+                </div>
+            </div>
+            <div class="shoe-card">
+                <div class="shoe-icon">☁️</div>
+                <h4>Maximum Cushioning</h4>
+                <div class="drop">High Drop · Thick Foam</div>
+                <div class="highlight-box" style="text-align:left; margin-top:1rem; padding:1rem; border-left-color:#f59e0b;">
+                    <strong>Verdict: Use With Caution</strong>
+                    <p style="font-size:0.85rem; margin-top:0.3rem;">Excessive "marshmallow" foam can be deceptive — what feels good standing in a store may <strong>swallow your stride energy</strong> on the road. Comfort standing ≠ comfort running.</p>
+                </div>
+            </div>
+            <div class="shoe-card">
+                <div class="shoe-icon">⚡</div>
+                <h4>Low-Drop / Minimalist</h4>
+                <div class="drop">0–4mm Drop · Light Build</div>
+                <div class="highlight-box green" style="text-align:left; margin-top:1rem; padding:1rem;">
+                    <strong>Verdict: Great Message, Needs Transition</strong>
+                    <p style="font-size:0.85rem; margin-top:0.3rem;">Lower drops help cue a landing closer to the body. The minimalist <em>philosophy</em> is sound (don't wear more shoe than needed), but it's a "failed magic bullet" if you switch overnight.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Heel-Toe Drop -->
+        <div class="card" style="margin-top:2rem;">
+            <h3>📐 Heel-Toe Drop: What the Numbers Mean</h3>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1rem;">
+                <div style="flex:1; min-width:200px; background:rgba(16,185,129,0.05); padding:1rem; border-radius:10px; text-align:center;">
+                    <div style="font-size:1.8rem; font-weight:900; color:#10b981;">0–4mm</div>
+                    <div style="font-size:0.8rem; color:#999; margin-top:0.3rem;">Encourages natural landing near center of mass. Requires strong feet and calves.</div>
+                </div>
+                <div style="flex:1; min-width:200px; background:rgba(59,130,246,0.05); padding:1rem; border-radius:10px; text-align:center;">
+                    <div style="font-size:1.8rem; font-weight:900; color:#3b82f6;">4–8mm</div>
+                    <div style="font-size:0.8rem; color:#999; margin-top:0.3rem;">Moderate range. Good transition zone. Allows some heel striking without excess.</div>
+                </div>
+                <div style="flex:1; min-width:200px; background:rgba(239,68,68,0.05); padding:1rem; border-radius:10px; text-align:center;">
+                    <div style="font-size:1.8rem; font-weight:900; color:#ef4444;">10mm+</div>
+                    <div style="font-size:0.8rem; color:#999; margin-top:0.3rem;">Can encourage overstriding. Traditional "built-up" shoes. Most runners don't need this.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fit -->
+        <div class="card">
+            <h3>📏 Shoe Fit — Critical Insights</h3>
+            <div class="highlight-box red" style="margin-top:1rem;">
+                <strong style="font-size:1.2rem;">75% of runners wear shoes at least a HALF SIZE TOO SMALL</strong>
+            </div>
+            <ul class="custom-list" style="margin-top:1rem;">
+                <li><strong>Length:</strong> There should be a <strong>thumb's width</strong> of space between your toes and the end of the shoe</li>
+                <li><strong>Toe Box:</strong> The shoe should be widest at the toes. Narrow toe boxes <strong>"maim" the feet</strong>, leading to bunions and inability to stabilize the arch</li>
+                <li><strong>Width:</strong> Your toes should be able to splay naturally when you push off — this is how the foot generates power and stability</li>
+                <li><strong>Time of Day:</strong> Buy shoes in the afternoon/evening when feet are slightly swollen — closer to running conditions</li>
+            </ul>
+        </div>
+
+        <!-- Shoe Rotation -->
+        <div class="card" style="border-color:rgba(16,185,129,0.3);">
+            <h3>🔄 Shoe Rotation — A Must-Do Strategy</h3>
+            <div class="highlight-box green">
+                <strong style="font-size:1.1rem;">Runners who use a variety of footwear have FEWER INJURIES</strong>
+            </div>
+            <p style="margin-top:1rem;">You should <strong>change your shoes every day</strong>, alternating between different models and brands. Here's why:</p>
+            <ul class="custom-list" style="margin-top:0.5rem;">
+                <li>Different shoes stress different tissues, spreading the load</li>
+                <li>Foam needs 24–48 hours to fully recover its cushioning properties</li>
+                <li>Variety challenges your neuromuscular system, building resilience</li>
+                <li>You discover which shoes work best for which types of runs</li>
+            </ul>
+            <h4>Recommended Rotation (2–3 Pairs Minimum)</h4>
+            <div class="grid-3" style="margin-top:0.8rem;">
+                <div style="background:rgba(255,255,255,0.03); padding:1rem; border-radius:10px; text-align:center;">
+                    <div style="font-size:1.5rem;">🏃</div>
+                    <strong style="color:#fff; font-size:0.9rem;">Daily Trainer</strong>
+                    <p style="font-size:0.8rem; color:#999; margin-top:0.3rem;">Moderate cushion, 4-8mm drop. Your workhorse for easy and medium runs.</p>
+                </div>
+                <div style="background:rgba(255,255,255,0.03); padding:1rem; border-radius:10px; text-align:center;">
+                    <div style="font-size:1.5rem;">⚡</div>
+                    <strong style="color:#fff; font-size:0.9rem;">Speed / Low-Drop</strong>
+                    <p style="font-size:0.8rem; color:#999; margin-top:0.3rem;">Lighter, lower drop. For intervals, tempo runs, and shorter distances.</p>
+                </div>
+                <div style="background:rgba(255,255,255,0.03); padding:1rem; border-radius:10px; text-align:center;">
+                    <div style="font-size:1.5rem;">🌲</div>
+                    <strong style="color:#fff; font-size:0.9rem;">Trail Shoe</strong>
+                    <p style="font-size:0.8rem; color:#999; margin-top:0.3rem;">Varied terrain demands. Builds foot strength and neuromuscular adaptations.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barefoot Stance -->
+        <div class="card">
+            <h3>🦶 Barefoot & Minimalist Running — The Verdict</h3>
+            <p>Beverly views minimalism as a great <strong>"message"</strong> (why wear more shoe than needed?) but a <strong>"failed magic bullet."</strong></p>
+            <div class="grid-2" style="margin-top:1rem;">
+                <div class="highlight-box green">
+                    <strong>✅ What's Valuable</strong>
+                    <ul class="custom-list check-list" style="margin-top:0.5rem; font-size:0.9rem;">
+                        <li>Barefoot <em>drills and strengthening</em> are excellent</li>
+                        <li>Walking barefoot at home builds foot strength</li>
+                        <li>The philosophy of minimal-necessary protection is sound</li>
+                        <li>Short barefoot strides on grass are great training tools</li>
+                    </ul>
+                </div>
+                <div class="highlight-box red">
+                    <strong>✗ What Went Wrong</strong>
+                    <ul class="custom-list x-list" style="margin-top:0.5rem; font-size:0.9rem;">
+                        <li>Switching cold-turkey to minimalist shoes caused injuries</li>
+                        <li>Most people's feet aren't strong enough after years in shoes</li>
+                        <li>Without proper transition, you just shift stress to different tissues</li>
+                        <li>Most people actually run better with some shoe support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shoe Action Plan -->
+        <div class="card" style="border-color: rgba(232,93,4,0.4); background: linear-gradient(135deg, rgba(232,93,4,0.03), transparent);">
+            <h3>🎯 YOUR Shoe Action Plan</h3>
+            <div class="journey" style="margin-top:1.5rem;">
+                <div class="journey-step">
+                    <div class="week-badge">Step 1 — Today</div>
+                    <h4>Check Your Current Shoes</h4>
+                    <p>Thumb-width test on your longest toe. If failing, you're in the 75% wearing shoes too small. Go up a half or full size.</p>
+                </div>
+                <div class="journey-step">
+                    <div class="week-badge">Step 2 — This Week</div>
+                    <h4>Evaluate Your Toe Box</h4>
+                    <p>Can your toes splay? If you have bunions or cramped toes, prioritize wider toe boxes. Consider brands known for wide toe boxes.</p>
+                </div>
+                <div class="journey-step">
+                    <div class="week-badge">Step 3 — Within 2 Weeks</div>
+                    <h4>Start a Rotation</h4>
+                    <p>Buy a second pair (different model/brand). Alternate daily. If you currently run in 10mm+ drop, your second pair should be 6-8mm.</p>
+                </div>
+                <div class="journey-step">
+                    <div class="week-badge">Step 4 — Month 1–3</div>
+                    <h4>Gradually Lower Drop</h4>
+                    <p>If transitioning to lower drop, decrease by 2-4mm per shoe change. Never jump more than 4mm at once. Use lower-drop shoes for shorter runs first.</p>
+                </div>
+                <div class="journey-step">
+                    <div class="week-badge">Step 5 — Ongoing</div>
+                    <h4>Apply the Comfort Filter</h4>
+                    <p>Trust your body. The shoe that feels most comfortable <em>during running</em> (not standing) is your best shoe. Ignore pronation tests and sales pitches.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════ STRENGTH ═══════════════════════ -->
+<section id="strength" style="background: rgba(255,255,255,0.01);">
+    <div class="container">
+        <div class="section-header">
+            <h2>Strength & Conditioning</h2>
+            <div class="section-line"></div>
+            <p>The "Rear Engine" (glutes) is the driver of the stride</p>
+        </div>
+
+        <div class="quote">
+            You can't fire a cannon from a canoe.
+            <span class="attribution">— Jay Dicharry, on the importance of a stable core and hips</span>
+        </div>
+
+        <h3 style="color:#fff; margin:2rem 0 1rem;">Essential Exercises</h3>
+
+        <div class="grid-2">
+            <div>
+                <div class="exercise-card">
+                    <div class="ex-icon">🌉</div>
+                    <div>
+                        <h5>The Bridge (Glute Activation)</h5>
+                        <p>Lie on back, knees bent, drive hips up using glutes. <strong>Key test:</strong> If you feel it in your lower back, your glutes are "asleep." Squeeze glutes first, then lift.</p>
+                    </div>
+                </div>
+                <div class="exercise-card">
+                    <div class="ex-icon">🪑</div>
+                    <div>
+                        <h5>Air Squat ("Chair of Death" Test)</h5>
+                        <p>Must be done without knees passing the toes. If you can't sit deep without heels rising or knees caving, you have mobility deficits that affect your stride.</p>
+                    </div>
+                </div>
+                <div class="exercise-card">
+                    <div class="ex-icon">↗️</div>
+                    <div>
+                        <h5>Side-Leg Lift (Glute Med/Min)</h5>
+                        <p>One of the best ways to isolate the glute medius/minimus. Should only reach a <strong>45-degree angle</strong> — going higher recruits the wrong muscles.</p>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="exercise-card">
+                    <div class="ex-icon">🦵</div>
+                    <div>
+                        <h5>Single-Leg Squat (Advanced)</h5>
+                        <p>The "graduate-level" glute exercise. If your knee dives inward, your hip stabilizers are too weak. Work up to this progressively.</p>
+                    </div>
+                </div>
+                <div class="exercise-card">
+                    <div class="ex-icon">🐴</div>
+                    <div>
+                        <h5>Donkey Kicks</h5>
+                        <p>Place a stick along your back to ensure the core stays neutral during the movement. The kick should come from the glute, not from arching the back.</p>
+                    </div>
+                </div>
+                <div class="exercise-card">
+                    <div class="ex-icon">🦶</div>
+                    <div>
+                        <h5>Toe Yoga & Short-Foot (Doming)</h5>
+                        <p><strong>Toe Yoga:</strong> Lift big toe independently — 85% of foot control comes from the big toe. <strong>Short-Foot:</strong> Pull ball of foot toward heel to dome the arch.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════ MOBILITY ═══════════════════════ -->
+<section id="mobility">
+    <div class="container">
+        <div class="section-header">
+            <h2>Flexibility & Mobility</h2>
+            <div class="section-line"></div>
+            <p>Removing the "dams" that block your natural stride</p>
+        </div>
+
+        <div class="highlight-box" style="font-size:1.05rem; border-left-width:4px;">
+            <strong>The Stretching Rule:</strong> To physically lengthen tissue, you must hold a stretch for <strong>3 to 5 minutes</strong>, done <strong>4 to 6 days a week</strong>, for <strong>10 to 12 weeks</strong>. Thirty-second stretches do almost nothing for structural change.
+        </div>
+
+        <div class="grid-2" style="margin-top:2rem;">
+            <div class="card">
+                <h3>🏋️ The Lunge Matrix (Pre-Run)</h3>
+                <p>A <strong>5-minute pre-run routine</strong> to reset range of motion in all planes:</p>
+                <ul class="custom-list" style="margin-top:0.8rem;">
+                    <li>Front Lunge (sagittal plane)</li>
+                    <li>Side Lunge (frontal plane)</li>
+                    <li>Backward Lunge (sagittal, reverse)</li>
+                    <li>Rotational Lunge (transverse plane)</li>
+                    <li>Curtsy Lunge (multi-planar)</li>
+                </ul>
+                <p style="margin-top:0.8rem; font-size:0.9rem; color:#999;">Do this before EVERY run. It takes 5 minutes and primes the entire hip complex.</p>
+            </div>
+            <div class="card">
+                <h3>🔑 Priority #1: Hip Flexor Stretch</h3>
+                <p>The single most important stretch for runners. Shortened hip flexors are the root cause of poor hip extension, anterior pelvic tilt, and glute inhibition.</p>
+                <div class="highlight-box" style="margin-top:1rem;">
+                    <strong>Protocol:</strong> Half-kneeling hip flexor stretch, 3–5 minutes per side, daily. Squeeze the glute of the back leg to deepen the stretch. Commit for a minimum of 10 weeks.
+                </div>
+            </div>
+            <div class="card">
+                <h3>🔙 Upper Body: Posture Reset</h3>
+                <p>Use a <strong>"Posture Bar"</strong> (PVC pipe) or <strong>"Posture Strap"</strong> (old T-shirt) to pull shoulders back and open the chest.</p>
+                <ul class="custom-list" style="margin-top:0.5rem;">
+                    <li>Counteracts the "screen hunch" from sitting</li>
+                    <li>Opens the chest for better breathing</li>
+                    <li>Allows arms to swing freely and powerfully</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>⚖️ Balance Training</h3>
+                <p><strong>Single-Leg Balance:</strong> 30 seconds per side before every run.</p>
+                <p style="margin-top:0.5rem;"><strong>Progression:</strong></p>
+                <ul class="custom-list" style="margin-top:0.3rem;">
+                    <li>Level 1: Eyes open, stable surface</li>
+                    <li>Level 2: Eyes closed, stable surface</li>
+                    <li>Level 3: Eyes open, unstable surface</li>
+                    <li>Level 4: Eyes closed, unstable surface</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════ INJURIES ═══════════════════════ -->
+<section id="injuries" style="background: rgba(255,255,255,0.01);">
+    <div class="container">
+        <div class="section-header">
+            <h2>Injury Prevention & Recovery</h2>
+            <div class="section-line"></div>
+            <p>"Injury proofing" — making the body robust enough to handle training stress</p>
+        </div>
+
+        <div class="card">
+            <h3>🌀 The "Toilet Bowl of Doom"</h3>
+            <p>A vicious downward spiral that is the root cause of most running injuries:</p>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:1rem; align-items:center; justify-content:center;">
+                <div style="background:rgba(239,68,68,0.1); padding:0.8rem 1.2rem; border-radius:10px; text-align:center; font-size:0.85rem;">
+                    <strong>Tight Hip Flexors</strong><br><span style="color:#999;">from sitting</span>
+                </div>
+                <div style="color:var(--accent); font-size:1.5rem;">→</div>
+                <div style="background:rgba(239,68,68,0.1); padding:0.8rem 1.2rem; border-radius:10px; text-align:center; font-size:0.85rem;">
+                    <strong>Anterior Pelvic Tilt</strong><br><span style="color:#999;">pelvis tips forward</span>
+                </div>
+                <div style="color:var(--accent); font-size:1.5rem;">→</div>
+                <div style="background:rgba(239,68,68,0.1); padding:0.8rem 1.2rem; border-radius:10px; text-align:center; font-size:0.85rem;">
+                    <strong>Glutes "Shut Off"</strong><br><span style="color:#999;">can't fire properly</span>
+                </div>
+                <div style="color:var(--accent); font-size:1.5rem;">→</div>
+                <div style="background:rgba(239,68,68,0.1); padding:0.8rem 1.2rem; border-radius:10px; text-align:center; font-size:0.85rem;">
+                    <strong>Compensation</strong><br><span style="color:#999;">hamstrings & calves overwork</span>
+                </div>
+                <div style="color:var(--accent); font-size:1.5rem;">→</div>
+                <div style="background:rgba(239,68,68,0.15); padding:0.8rem 1.2rem; border-radius:10px; text-align:center; font-size:0.85rem; border:1px solid rgba(239,68,68,0.3);">
+                    <strong>💥 INJURY</strong><br><span style="color:#999;">IT band, knee, shin, plantar</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:1.5rem;">
+            <div class="card">
+                <h3>🩹 Injuries Linked to Weak Hips</h3>
+                <ul class="custom-list" style="margin-top:0.5rem;">
+                    <li><strong>IT Band Syndrome</strong> — weak glute med allows knee to collapse inward</li>
+                    <li><strong>Runner's Knee (Patellofemoral Pain)</strong> — poor tracking from hip instability</li>
+                    <li><strong>Shin Splints</strong> — overstriding + weak foot/ankle complex</li>
+                    <li><strong>Plantar Fasciitis</strong> — foot can't stabilize without glute and arch support</li>
+                    <li><strong>Hamstring Strains</strong> — hamstrings doing the glutes' job</li>
+                    <li><strong>Lower Back Pain</strong> — anterior tilt overloading lumbar spine</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🛡️ Injury-Proofing Strategies</h3>
+                <ul class="custom-list check-list">
+                    <li><strong>Variability:</strong> Running the same route, shoes, and pace every day is a "recipe for overuse injury"</li>
+                    <li><strong>Strength work:</strong> Glute activation exercises daily, full strength 2-3x/week</li>
+                    <li><strong>Shoe rotation:</strong> 2-3 different pairs, alternated daily</li>
+                    <li><strong>Terrain variety:</strong> Mix roads, trails, grass, track</li>
+                    <li><strong>Pace variety:</strong> Easy runs truly easy, hard runs truly hard</li>
+                    <li><strong>View pain as a signal</strong> to look at form/mechanics, not just rest and return to the same bad habits</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════ TRAINING ═══════════════════════ -->
+<section id="training">
+    <div class="container">
+        <div class="section-header">
+            <h2>Training Philosophy</h2>
+            <div class="section-line"></div>
+            <p>Variability is the catalyst for improvement</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>🔀 Variability: The Master Key</h3>
+                <p>To improve form, you must <strong>"shake up the system."</strong> Your body adapts to repetitive stimuli and becomes fragile in the process.</p>
+                <ul class="custom-list" style="margin-top:0.8rem;">
+                    <li><strong>Terrain:</strong> Get off the road. Technical trails require intense focus and diverse muscle recruitment — this triggers neural plasticity</li>
+                    <li><strong>Pace:</strong> Run mostly easy, but include 5K-pace intervals and pure speed work</li>
+                    <li><strong>Shoes:</strong> Rotate through 2-3 different pairs</li>
+                    <li><strong>Routes:</strong> Never run the same route more than 2x per week</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>⚡ Strides: The Secret Weapon</h3>
+                <p><strong>10-12 second all-out bursts</strong>, done 2-3 times per week, to recruit every nerve and muscle group.</p>
+                <div class="highlight-box green" style="margin-top:1rem;">
+                    <strong>How to do strides:</strong>
+                    <ul class="custom-list check-list" style="margin-top:0.3rem; font-size:0.9rem;">
+                        <li>After an easy run, find a flat stretch of 80-100m</li>
+                        <li>Accelerate smoothly to ~95% max speed</li>
+                        <li>Hold for 10-12 seconds, then decelerate</li>
+                        <li>Walk back to the start (full recovery)</li>
+                        <li>Repeat 4-6 times</li>
+                        <li>Focus on feeling smooth, fast, and relaxed</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════ MYTHS ═══════════════════════ -->
+<section id="myths" style="background: rgba(255,255,255,0.01);">
+    <div class="container">
+        <div class="section-header">
+            <h2>Myths Debunked</h2>
+            <div class="section-line"></div>
+            <p>Common running beliefs the book challenges with science</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="myth-card">
+                <span class="myth-label myth">MYTH</span>
+                <p><strong>"There is one perfect running form for everyone."</strong></p>
+                <span class="myth-label truth" style="margin-top:0.8rem;">TRUTH</span>
+                <p>Every body has a unique Preferred Movement Path based on individual anatomy. Your best form is YOUR best form — not someone else's.</p>
+            </div>
+            <div class="myth-card">
+                <span class="myth-label myth">MYTH</span>
+                <p><strong>"Your stride is innate and cannot be changed."</strong></p>
+                <span class="myth-label truth" style="margin-top:0.8rem;">TRUTH</span>
+                <p>It absolutely can — through strength, mobility, and neural plasticity. It takes 4,000-6,000 reps, but the body is remarkably adaptable.</p>
+            </div>
+            <div class="myth-card">
+                <span class="myth-label myth">MYTH</span>
+                <p><strong>"High-cushioned or stability shoes prevent injury."</strong></p>
+                <span class="myth-label truth" style="margin-top:0.8rem;">TRUTH</span>
+                <p>They often cause "revenge effects" by weakening the feet and masking underlying form problems. Only ~10% of runners benefit from stability features.</p>
+            </div>
+            <div class="myth-card">
+                <span class="myth-label myth">MYTH</span>
+                <p><strong>"Heel striking is inherently bad."</strong></p>
+                <span class="myth-label truth" style="margin-top:0.8rem;">TRUTH</span>
+                <p>Many elites heel strike! The <em>location</em> of the strike relative to the center of mass is what matters — not which part of the foot touches first.</p>
+            </div>
+            <div class="myth-card">
+                <span class="myth-label myth">MYTH</span>
+                <p><strong>"Everyone should run at 180 steps per minute."</strong></p>
+                <span class="myth-label truth" style="margin-top:0.8rem;">TRUTH</span>
+                <p>170 is the "new 180" for recreational runners. Cadence is pace-dependent and individual. The real floor is ~160 — below that, you're bouncing.</p>
+            </div>
+            <div class="myth-card">
+                <span class="myth-label myth">MYTH</span>
+                <p><strong>"Barefoot running is the cure for all injuries."</strong></p>
+                <span class="myth-label truth" style="margin-top:0.8rem;">TRUTH</span>
+                <p>Barefoot drills and foot strengthening are excellent. But switching to barefoot running without years of preparation often just creates new injuries.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════ ACTION PLAN ═══════════════════════ -->
+<section id="action">
+    <div class="container">
+        <div class="section-header">
+            <h2>🎯 The Master Action Plan</h2>
+            <div class="section-line" style="background: linear-gradient(90deg, var(--accent), #10b981);"></div>
+            <p>Your step-by-step journey to a better stride — based on the book's complete method</p>
+        </div>
+
+        <div class="card" style="border-color: rgba(232,93,4,0.3); background: linear-gradient(135deg, rgba(232,93,4,0.03), transparent);">
+            <h3 style="text-align:center; font-size:1.5rem;">The 12-Week Transformation</h3>
+            <p style="text-align:center; color:#999;">Beverly's method condensed into a structured timeline</p>
+
+            <div class="journey" style="margin-top:2rem;">
+                <div class="journey-step">
+                    <div class="week-badge">Phase 1 — Weeks 1–2: Assess & Awaken</div>
+                    <h4>Find Your Imbalances</h4>
+                    <p><strong>Assess:</strong> Vertical Compression Test (stand tall, bounce — do you compress?) and Hip Extension Test (can you extend your leg behind you without arching?)</p>
+                    <p style="margin-top:0.5rem;"><strong>Daily:</strong> Bridges (3×15), Side-leg lifts (3×15), Toe Yoga (5 min), Single-leg balance (30 sec each side)</p>
+                    <p style="margin-top:0.5rem;"><strong>Shoes:</strong> Check sizing (thumb-width test). Start shopping for a second pair.</p>
+                </div>
+                <div class="journey-step">
+                    <div class="week-badge">Phase 2 — Weeks 3–4: Mobilize</div>
+                    <h4>Remove the Dams</h4>
+                    <p><strong>Daily stretching protocol (non-negotiable):</strong></p>
+                    <ul class="custom-list" style="margin-top:0.3rem;">
+                        <li>Hip flexor stretch: 3-5 min per side</li>
+                        <li>Chest/shoulder opening with Posture Bar: 3-5 min</li>
+                        <li>Calf stretch: 2-3 min per side</li>
+                    </ul>
+                    <p style="margin-top:0.5rem;"><strong>Pre-run:</strong> Start the Lunge Matrix before every run (5 min)</p>
+                    <p><strong>Running:</strong> Add 2 trail runs per week. Count your cadence — aim for 170+.</p>
+                </div>
+                <div class="journey-step">
+                    <div class="week-badge">Phase 3 — Weeks 5–8: Activate & Integrate</div>
+                    <h4>Build the Engine</h4>
+                    <p><strong>Strength (3x/week):</strong> Progress to single-leg squats, donkey kicks, short-foot exercises</p>
+                    <p style="margin-top:0.5rem;"><strong>Running cues:</strong> Practice "running tall" and "elbows back" during the final miles of runs (when fatigue sets in — this is when form degrades most)</p>
+                    <p style="margin-top:0.5rem;"><strong>Strides:</strong> Add 4-6 × 10-12 sec strides after 2 easy runs per week</p>
+                    <p style="margin-top:0.5rem;"><strong>Shoes:</strong> Begin shoe rotation (alternate daily between 2+ pairs)</p>
+                </div>
+                <div class="journey-step">
+                    <div class="week-badge">Phase 4 — Weeks 9–12: Consolidate</div>
+                    <h4>Lock In the New Patterns</h4>
+                    <p><strong>By now you've done 4,000+ repetitions</strong> of improved movement patterns. The new form is becoming automatic.</p>
+                    <p style="margin-top:0.5rem;"><strong>Advanced:</strong> Single-leg balance with eyes closed. Barefoot strides on grass. Technical trail runs for neuromuscular challenge.</p>
+                    <p style="margin-top:0.5rem;"><strong>Maintain:</strong> Continue daily stretching, pre-run Lunge Matrix, and strength work — these are permanent lifestyle additions, not a temporary program.</p>
+                </div>
+                <div class="journey-step">
+                    <div class="week-badge">Ongoing — For Life</div>
+                    <h4>The Maintenance Mindset</h4>
+                    <p>This is not a 12-week program you "graduate" from. The lifestyle dams (sitting, screens, driving) never go away. Your daily maintenance routine is the price of running healthy for decades.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Daily Checklist -->
+        <div class="card" style="margin-top:2rem;">
+            <h3>📋 Daily Runner's Checklist</h3>
+            <div class="grid-2" style="margin-top:1rem;">
+                <div class="highlight-box green">
+                    <strong>Every Day (5–10 min)</strong>
+                    <ul class="custom-list check-list" style="margin-top:0.5rem; font-size:0.9rem;">
+                        <li>Bridges: 3 × 15</li>
+                        <li>Side-leg lifts: 3 × 15 each side</li>
+                        <li>Hip flexor stretch: 3-5 min per side</li>
+                        <li>Toe Yoga: 2-3 min</li>
+                        <li>Short-foot (doming): 2-3 min</li>
+                    </ul>
+                </div>
+                <div class="highlight-box blue">
+                    <strong>Every Run Day (5 min pre-run)</strong>
+                    <ul class="custom-list check-list" style="margin-top:0.5rem; font-size:0.9rem;">
+                        <li>Lunge Matrix: 5 min</li>
+                        <li>Single-leg balance: 30 sec each side</li>
+                        <li>Alternate shoes from yesterday</li>
+                        <li>Pick a form cue to focus on</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════ SCENARIOS ═══════════════════════ -->
+<section id="scenarios" style="background: rgba(255,255,255,0.01);">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Does This Mean for YOU?</h2>
+            <div class="section-line"></div>
+            <p>Find your scenario and follow your personalized action journey</p>
+        </div>
+
+        <div class="scenario-tabs">
+            <button class="scenario-tab active" onclick="showScenario('beginner')">🌱 Beginner</button>
+            <button class="scenario-tab" onclick="showScenario('desk')">💻 Desk Worker</button>
+            <button class="scenario-tab" onclick="showScenario('injured')">🩹 Injury-Prone</button>
+            <button class="scenario-tab" onclick="showScenario('experienced')">🏅 Experienced</button>
+            <button class="scenario-tab" onclick="showScenario('older')">🕰️ Older Runner</button>
+        </div>
+
+        <!-- BEGINNER -->
+        <div class="scenario-content active" id="scenario-beginner">
+            <div class="card" style="border-color: rgba(16,185,129,0.3);">
+                <h3>🌱 The Beginner Runner</h3>
+                <p><strong>Your situation:</strong> You're new to running or returning after a long break. You may feel clumsy, get winded quickly, or experience new aches.</p>
+                
+                <div class="highlight-box blue" style="margin-top:1rem;">
+                    <strong>What the book says about you:</strong> Beginners tend to use <em>walking motor patterns</em> — landing far in front of the body. You need to learn to "run" rather than "fast walk." Higher turnover is your key unlock.
+                </div>
+
+                <h4>Your Personalized Journey:</h4>
+                <ul class="custom-list" style="margin-top:0.5rem;">
+                    <li><strong>Month 1:</strong> Focus entirely on cadence. Use a metronome app set to 170. Don't worry about pace — just quick, light steps</li>
+                    <li><strong>Month 1:</strong> Start daily bridges and hip flexor stretches immediately — build the habit now before bad patterns calcify</li>
+                    <li><strong>Month 2:</strong> Add the Lunge Matrix before runs and strides after easy runs</li>
+                    <li><strong>Month 3:</strong> Introduce a second pair of shoes and trail running once per week</li>
+                    <li><strong>Shoes:</strong> Start with a comfortable moderate-drop shoe (6-8mm). Avoid heavy stability shoes — build your own stability through strength</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- DESK WORKER -->
+        <div class="scenario-content" id="scenario-desk">
+            <div class="card" style="border-color: rgba(59,130,246,0.3);">
+                <h3>💻 The Desk-Bound Runner</h3>
+                <p><strong>Your situation:</strong> You sit 8+ hours a day. You may have tight hip flexors, rounded shoulders, a weak core, and inactive glutes. Running feels "heavy."</p>
+                
+                <div class="highlight-box red" style="margin-top:1rem;">
+                    <strong>What the book says about you:</strong> You are the poster child for "lifestyle dams." Your hip flexors are shortened, glutes are asleep, and chest is closed. You're fighting your own body every step you take.
+                </div>
+
+                <h4>Your Personalized Journey:</h4>
+                <ul class="custom-list" style="margin-top:0.5rem;">
+                    <li><strong>Immediate:</strong> Set a timer every 30 min at work to stand, squeeze glutes for 10 sec, and do a mini hip flexor stretch</li>
+                    <li><strong>Daily (non-negotiable):</strong> 3-5 min hip flexor stretch per side + Posture Bar/Strap chest opening. This alone will transform your running in 10 weeks</li>
+                    <li><strong>Pre-run:</strong> Lunge Matrix is ESSENTIAL for you — it undoes 8 hours of sitting before you ask your body to run</li>
+                    <li><strong>Months 1-3:</strong> Prioritize hip extension above all else. Practice "running tall" every run</li>
+                    <li><strong>Shoes:</strong> You likely overstride due to tight hips. A moderate-to-low drop shoe (4-6mm) can help cue better landing</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- INJURY-PRONE -->
+        <div class="scenario-content" id="scenario-injured">
+            <div class="card" style="border-color: rgba(239,68,68,0.3);">
+                <h3>🩹 The Injury-Prone Runner</h3>
+                <p><strong>Your situation:</strong> You keep getting hurt — IT band, knee, shin splints, plantar fasciitis, hamstring issues. You rest, recover, return, then get hurt again.</p>
+                
+                <div class="highlight-box" style="margin-top:1rem;">
+                    <strong>What the book says about you:</strong> You're likely stuck in the "Toilet Bowl of Doom." Resting only addresses symptoms — you return to the same broken mechanics that caused the injury. You need to fix the ROOT CAUSE.
+                </div>
+
+                <h4>Your Personalized Journey:</h4>
+                <ul class="custom-list" style="margin-top:0.5rem;">
+                    <li><strong>Step 1:</strong> Stop blaming the injury and start investigating the CAUSE. Check hip extension, glute activation, pelvic tilt, foot strength</li>
+                    <li><strong>Step 2:</strong> Even while recovering, begin daily glute activation (bridges, side-leg lifts), hip flexor stretching, and foot exercises (toe yoga, short-foot)</li>
+                    <li><strong>Step 3:</strong> When returning to running, introduce shoe rotation IMMEDIATELY — same shoe every day = same stress every day</li>
+                    <li><strong>Step 4:</strong> Add terrain variety from day one. Trails are medicine — they force diverse movement patterns</li>
+                    <li><strong>Step 5:</strong> Progress slowly but consistently. The maintenance routine is not optional for you — it's the foundation that prevents the next injury</li>
+                    <li><strong>Shoes:</strong> Check sizing (probably too small). Ensure wide toe box. Drop stability shoes unless specifically prescribed by a sports PT</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- EXPERIENCED -->
+        <div class="scenario-content" id="scenario-experienced">
+            <div class="card" style="border-color: rgba(139,92,246,0.3);">
+                <h3>🏅 The Experienced Runner</h3>
+                <p><strong>Your situation:</strong> You've been running for years, maybe decades. Your form is "set" and you feel efficient, but you've plateaued or small niggles are creeping in.</p>
+                
+                <div class="highlight-box purple" style="margin-top:1rem;">
+                    <strong>What the book says about you:</strong> Your patterns are deeply grooved — both the good AND the bad ones. You need neural "shocks" to break through. The 4,000-6,000 rep rule applies to you most — your nervous system will resist change.
+                </div>
+
+                <h4>Your Personalized Journey:</h4>
+                <ul class="custom-list" style="margin-top:0.5rem;">
+                    <li><strong>Priority 1:</strong> VARIABILITY. If you run the same routes in the same shoes, you're stagnating. Add technical trails 2x/week</li>
+                    <li><strong>Priority 2:</strong> Strides. 4-6 × 10-12 sec all-out bursts after easy runs, 2-3x/week. This recruits dormant neural pathways</li>
+                    <li><strong>Priority 3:</strong> Film yourself running. Compare early miles vs. late-mile form. Where does your form break down? That's where cues like "elbows back" and "run tall" matter most</li>
+                    <li><strong>Priority 4:</strong> Add barefoot strides on grass. Your feet have been coddled — wake them up</li>
+                    <li><strong>Shoes:</strong> You can handle lower drops. Try a 0-4mm shoe for strides and shorter runs. Maintain a 3-shoe rotation minimum</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- OLDER RUNNER -->
+        <div class="scenario-content" id="scenario-older">
+            <div class="card" style="border-color: rgba(244,140,6,0.3);">
+                <h3>🕰️ The Older Runner (40+)</h3>
+                <p><strong>Your situation:</strong> You love running but recovery takes longer, injuries linger, and you're losing flexibility and power. You want to run for decades more.</p>
+                
+                <div class="highlight-box" style="margin-top:1rem; border-left-color:#f59e0b;">
+                    <strong>What the book says about you:</strong> As you age, mobility and strength work become <em>non-negotiable for survival in the sport</em>. The "dams" accumulate faster. What you could get away with at 25, you can't at 50.
+                </div>
+
+                <h4>Your Personalized Journey:</h4>
+                <ul class="custom-list" style="margin-top:0.5rem;">
+                    <li><strong>Non-negotiable:</strong> Daily stretching (hip flexors, calves, chest) AND daily glute activation. This is the price of running past 50, 60, 70</li>
+                    <li><strong>Strength:</strong> 2-3x/week minimum. Single-leg exercises are paramount — running is a single-leg sport</li>
+                    <li><strong>Recovery:</strong> Shoe rotation is even more critical for you — your tissues need more recovery time between identical stress loads</li>
+                    <li><strong>Form focus:</strong> Hip extension tends to decrease with age. Fight this actively with stretching and "running tall" cues</li>
+                    <li><strong>Trails:</strong> Excellent for you — the varied terrain builds the proprioception and foot strength that naturally declines with age</li>
+                    <li><strong>Shoes:</strong> Prioritize comfort above all. Ensure adequate toe box. Consider slightly more cushion for longer runs, but rotate with lighter shoes for shorter ones</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════ QUOTES ═══════════════════════ -->
+<section id="quotes">
+    <div class="container">
+        <div class="section-header">
+            <h2>Words of Wisdom</h2>
+            <div class="section-line"></div>
+            <p>Memorable quotes from the book's experts</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="quote">
+                Bad running injures people. Our bodies have the capacity to run healthy.
+                <span class="attribution">— Ryan Green, PhD</span>
+            </div>
+            <div class="quote">
+                How you stand is how you'll land.
+                <span class="attribution">— Laura Bergmann</span>
+            </div>
+            <div class="quote">
+                Weight is the great enemy of the athlete... Why the hell would you put something heavier than you need to on your foot?
+                <span class="attribution">— Simon Bartold</span>
+            </div>
+            <div class="quote">
+                You can't fire a cannon from a canoe.
+                <span class="attribution">— Jay Dicharry, on core/hip stability</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer>
+    <div class="container">
+        <p style="margin-bottom:0.5rem;">Based on <strong>"Your Best Stride"</strong> by <strong>Jonathan Beverly</strong></p>
+        <p>Former Editor-in-Chief, Running Times (2000–2015) · 26 Marathons · Decades of coaching experience</p>
+        <p style="margin-top:1rem; color:#444;">This guide is a comprehensive summary for personal reference. Support the author by purchasing the book.</p>
+    </div>
+</footer>
+
+<!-- Back to top button -->
+<a href="#top" class="back-top" id="backTop">↑</a>
+
+<script>
+    // Scenario tabs
+    function showScenario(id) {
+        document.querySelectorAll('.scenario-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.scenario-tab').forEach(el => el.classList.remove('active'));
+        document.getElementById('scenario-' + id).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    // Back to top visibility
+    window.addEventListener('scroll', () => {
+        const btn = document.getElementById('backTop');
+        if (window.scrollY > 500) btn.classList.add('visible');
+        else btn.classList.remove('visible');
+    });
+
+    // Active nav highlighting
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.toc a');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const top = section.offsetTop - 100;
+            if (window.scrollY >= top) current = section.getAttribute('id');
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+        });
+    });
+</script>
+
+</body>
+</html>
